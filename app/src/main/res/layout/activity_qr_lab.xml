@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/floor_bg" android:orientation="vertical">
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/floor_primary_dark" android:padding="@dimen/space_16"
+        android:text="@string/app_name" android:textColor="@color/floor_white"
+        android:textSize="@dimen/text_24" android:textStyle="bold" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="@dimen/space_16"
+        android:paddingTop="@dimen/space_8">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/lab_resolution" android:textColor="@color/floor_muted"
+            android:textSize="@dimen/text_14" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/resolution"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:gravity="start|center_vertical" android:textAllCaps="false"
+            android:text="@string/lab_current" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/lab_decoder" android:textColor="@color/floor_muted"
+            android:textSize="@dimen/text_14" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/decoder"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:gravity="start|center_vertical" android:textAllCaps="false"
+            android:text="@string/lab_mlkit" />
+    </LinearLayout>
+
+    <FrameLayout android:id="@+id/camera_panel" android:layout_width="match_parent"
+        android:layout_height="280dp" android:background="@color/floor_ink">
+        <androidx.camera.view.PreviewView android:id="@+id/preview_view"
+            android:layout_width="match_parent" android:layout_height="match_parent" />
+        <ImageView android:id="@+id/replay_image" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:scaleType="fitCenter" android:background="@color/floor_ink"
+            android:importantForAccessibility="no" android:visibility="gone" />
+        <ImageButton android:id="@+id/torch_button" android:layout_width="48dp"
+            android:layout_height="48dp" android:layout_gravity="top|end"
+            android:layout_margin="@dimen/space_8" android:src="@android:drawable/ic_menu_view"
+            android:tint="@color/floor_white" android:background="@color/floor_primary_dark"
+            android:contentDescription="@string/lab_torch" />
+    </FrameLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:orientation="vertical"
+        android:paddingHorizontal="@dimen/space_16" android:paddingTop="@dimen/space_8">
+        <TextView android:id="@+id/stream" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/lab_stream_pending"
+            android:textColor="@color/floor_muted" android:textSize="@dimen/text_14" />
+        <TextView android:id="@+id/status" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/lab_loading"
+            android:textColor="@color/floor_ink" android:textSize="@dimen/text_16" />
+        <TextView android:id="@+id/payload" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textIsSelectable="true"
+            android:textColor="@color/floor_ink" android:textSize="@dimen/text_14"
+            android:maxLines="2" android:ellipsize="end" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingHorizontal="@dimen/space_16"
+        android:paddingBottom="@dimen/space_8">
+        <com.google.android.material.button.MaterialButton android:id="@+id/replay"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:textAllCaps="false" android:text="@string/lab_replay" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/scan"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginStart="@dimen/space_8" android:minHeight="48dp"
+            android:textAllCaps="false" android:text="@string/lab_scan_again" />
+    </LinearLayout>
+</LinearLayout>

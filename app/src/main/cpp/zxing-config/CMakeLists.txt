@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.21)
+project(QrLabZxing LANGUAGES CXX)
+
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "Build ZXing into the JNI library")
+set(ZXING_WRITERS OFF CACHE STRING "Readers only")
+set(ZXING_EXAMPLES OFF CACHE BOOL "No example executables")
+set(ZXING_C_API OFF CACHE BOOL "Use the C++ API")
+foreach(format 1D AZTEC DATAMATRIX MAXICODE PDF417)
+    set(ZXING_ENABLE_${format} OFF CACHE BOOL "QR only")
+endforeach()
+add_subdirectory("${ZXING_SOURCE_DIR}" zxing)
+
+add_library(qr_lab_zxing SHARED ../zxing_jni.cpp)
+target_compile_features(qr_lab_zxing PRIVATE cxx_std_20)
+target_link_libraries(qr_lab_zxing PRIVATE ZXing::ZXing)
+target_link_options(qr_lab_zxing PRIVATE "-Wl,-z,max-page-size=16384" "-Wl,--exclude-libs,ALL")

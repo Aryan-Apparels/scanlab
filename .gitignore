@@ -1,0 +1,11 @@
+.gradle/
+.kotlin/
+.idea/
+build/
+local.properties
+*.keystore
+*.jks
+.DS_Store
+/app/src/main/assets/adnet/*.onnx
+/app/src/main/assets/qreader/*.ort
+/app/src/main/assets/dynamsoft/ReadDenseQRCode.json

@@ -1,0 +1,24 @@
+<resources>
+    <color name="floor_primary">#1F4E79</color>
+    <color name="floor_primary_dark">#163A5C</color>
+    <color name="floor_accent">#2E7D32</color>
+    <color name="floor_bg">#F8FAFC</color>
+    <color name="floor_ink">#0F172A</color>
+    <color name="floor_muted">#475569</color>
+    <color name="floor_white">#FFFFFF</color>
+    <dimen name="space_8">8dp</dimen>
+    <dimen name="space_12">12dp</dimen>
+    <dimen name="space_16">16dp</dimen>
+    <dimen name="text_14">14sp</dimen>
+    <dimen name="text_16">16sp</dimen>
+    <dimen name="text_24">24sp</dimen>
+    <style name="Theme.QrLab" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/floor_primary</item>
+        <item name="colorPrimaryVariant">@color/floor_primary_dark</item>
+        <item name="colorOnPrimary">@color/floor_white</item>
+        <item name="colorSecondary">@color/floor_accent</item>
+        <item name="android:colorBackground">@color/floor_bg</item>
+        <item name="android:navigationBarColor">@color/floor_primary_dark</item>
+        <item name="android:statusBarColor">@color/floor_primary_dark</item>
+    </style>
+</resources>

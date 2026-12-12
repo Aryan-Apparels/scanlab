@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">PIS QR Lab</string>
+    <string name="lab_resolution">Camera analysis resolution</string>
+    <string name="lab_decoder">Decoder</string>
+    <string name="lab_current">Current app (640 × 480 target)</string>
+    <string name="lab_720p">720p (1280 × 720 target)</string>
+    <string name="lab_1080p">1080p (1920 × 1080 target)</string>
+    <string name="lab_mlkit">ML Kit (current app)</string>
+    <string name="lab_zxing">ZXing-C++</string>
+    <string name="lab_zbar">ZBar</string>
+    <string name="lab_wechat">WeChatQRCode + super-resolution</string>
+    <string name="lab_wechat_plain">WeChatQRCode without super-resolution</string>
+    <string name="lab_qreader">QReader (QRDet + ZBar)</string>
+    <string name="lab_adnet">ADNet + ZBar (single frame)</string>
+    <string name="lab_dynamsoft">Dynamsoft (default)</string>
+    <string name="lab_dynamsoft_rate">Dynamsoft (read rate first)</string>
+    <string name="lab_dynamsoft_dense">Dynamsoft (dense QR)</string>
+    <string name="lab_torch">Toggle camera torch</string>
+    <string name="lab_stream_pending">Waiting for camera frames</string>
+    <string name="lab_stream">Actual camera frame: %1$d × %2$d</string>
+    <string name="lab_replay_stream">Image replay: %1$d × %2$d</string>
+    <string name="lab_loading">Loading decoder…</string>
+    <string name="lab_scanning">Scanning…</string>
+    <string name="lab_single_ready">Centre the code, then tap Scan once.</string>
+    <string name="lab_single_busy">Processing one frame…</string>
+    <string name="lab_decoded">Decoded in %1$d ms</string>
+    <string name="lab_not_decoded">No QR decoded (%1$d ms)</string>
+    <string name="lab_failure">Decoder error: %1$s</string>
+    <string name="lab_camera_error">Camera unavailable: %1$s</string>
+    <string name="lab_camera_denied">Camera permission denied. Allow it in Settings or replay an image.</string>
+    <string name="lab_scan_once">Scan once</string>
+    <string name="lab_scan_again">Scan again</string>
+    <string name="lab_use_camera">Use camera</string>
+    <string name="lab_replay">Replay image</string>
+    <string name="lab_image_unreadable">Image could not be opened</string>
+    <string name="lab_failed_round">No result</string>
+</resources>
