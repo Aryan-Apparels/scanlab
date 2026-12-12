@@ -8,7 +8,7 @@ ScanLab is a camera test bench for tiny, blurred, or hard-to-read QR labels. Cha
 
 No account required. ScanLab installs alongside PIS Floor and does not connect to the PIS backend.
 
-![ScanLab replaying a synthetic roll label with WeChatQRCode and displaying the decoded text and elapsed time](docs/scanlab-replay.png)
+![Illustrated QR calibration target on a dark test bench](docs/scanlab-hero.webp)
 
 ## Run a comparison
 
@@ -18,6 +18,8 @@ No account required. ScanLab installs alongside PIS Floor and does not connect t
 | **Camera modes** | Use the live camera and select **Current app** (640 × 480 target), **720p**, or **1080p**. Keep the label, lighting, and distance fixed. Record **Actual camera frame**: a tablet can deliver a different size from the one requested. |
 
 The on-screen time is for decoding one frame. It does not include camera startup, focusing, or time spent waiting for a usable frame.
+
+![ScanLab replaying a synthetic roll label with WeChatQRCode and displaying the decoded text and elapsed time](docs/scanlab-replay.png)
 
 ### Community decoders
 
