@@ -9,18 +9,20 @@ Choose **Current app**, **720p**, or **1080p**. The screen shows the actual fram
 Use JDK 17 and Android SDK 34:
 
 ```sh
-./gradlew :app:assembleDebug
+./gradlew :app:assembleCommunityDebug
 ```
 
-The output is `app/build/outputs/apk/debug/app-debug.apk` and supports `arm64-v8a` and `armeabi-v7a`.
+The APK in `app/build/outputs/apk/community/debug/` supports `arm64-v8a` and `armeabi-v7a`. It includes ML Kit, ZXing-C++, ZBar, and both WeChatQRCode modes and installs alongside the full lab.
 
-ML Kit, ZXing-C++, ZBar, and both WeChatQRCode modes run with the checked-in source assets. Model-dependent modes require separately obtained assets:
+### Full internal build
+
+`./gradlew :app:assembleFullDebug` retains the experimental modes. Supply the following assets locally:
 
 | Mode | Local asset path |
 |---|---|
-| QReader | `app/src/main/assets/qreader/qrdet-s.ort` — [QRDet small](https://github.com/Eric-Canas/qrdet) export with image input `images`, box and mask outputs, converted using ONNX Runtime 1.23.2 |
-| ADNet | `app/src/main/assets/adnet/{le,eg}.onnx` — [ADNet](https://github.com/leejianping/ADNet) QR-trained branches, FP32 opset 17, 160×160; required digests are in `AdNetDecoder.kt` |
-| Dynamsoft Dense QR | `app/src/main/assets/dynamsoft/ReadDenseQRCode.json` — [vendor template](https://github.com/Dynamsoft/barcode-reader-python-samples/blob/master/CustomTemplates/ReadDenseQRCode.json) |
+| QReader | `app/src/full/assets/qreader/qrdet-s.ort` — [QRDet small](https://github.com/Eric-Canas/qrdet) export with image input `images`, box and mask outputs, converted using ONNX Runtime 1.23.2 |
+| ADNet | `app/src/full/assets/adnet/{le,eg}.onnx` — [ADNet](https://github.com/leejianping/ADNet) QR-trained branches, FP32 opset 17, 160×160; required digests are in `AdNetDecoder.kt` |
+| Dynamsoft Dense QR | `app/src/full/assets/dynamsoft/ReadDenseQRCode.json` — [vendor template](https://github.com/Dynamsoft/barcode-reader-python-samples/blob/master/CustomTemplates/ReadDenseQRCode.json) |
 
 Dynamsoft modes use the vendor's public evaluation license and require internet for activation. Do not redistribute builds containing commercial SDKs or separately obtained models without checking their terms.
 

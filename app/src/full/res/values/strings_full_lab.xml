@@ -1,0 +1,7 @@
+<resources>
+    <string name="lab_qreader">QReader (QRDet + ZBar)</string>
+    <string name="lab_adnet">ADNet + ZBar (single frame)</string>
+    <string name="lab_dynamsoft">Dynamsoft (default)</string>
+    <string name="lab_dynamsoft_rate">Dynamsoft (read rate first)</string>
+    <string name="lab_dynamsoft_dense">Dynamsoft (dense QR)</string>
+</resources>

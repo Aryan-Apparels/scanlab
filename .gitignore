@@ -6,6 +6,6 @@ local.properties
 *.keystore
 *.jks
 .DS_Store
-/app/src/main/assets/adnet/*.onnx
-/app/src/main/assets/qreader/*.ort
-/app/src/main/assets/dynamsoft/ReadDenseQRCode.json
+/app/src/full/assets/adnet/*.onnx
+/app/src/full/assets/qreader/*.ort
+/app/src/full/assets/dynamsoft/ReadDenseQRCode.json

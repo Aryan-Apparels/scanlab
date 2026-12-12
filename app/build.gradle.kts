@@ -14,6 +14,18 @@ android {
         versionName = "1.1-lab"
         ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a") }
     }
+    flavorDimensions += "edition"
+    productFlavors {
+        create("community") {
+            dimension = "edition"
+            applicationIdSuffix = ".community"
+            resValue("string", "app_name", "ScanLab")
+        }
+        create("full") {
+            dimension = "edition"
+            resValue("string", "app_name", "PIS QR Lab")
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -28,11 +40,11 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:1.3.4")
     implementation("androidx.camera:camera-view:1.3.4")
     implementation("com.google.mlkit:barcode-scanning:17.3.0")
-    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.23.2")
+    "fullImplementation"("com.microsoft.onnxruntime:onnxruntime-android:1.23.2")
     implementation("com.github.jenly1314.WeChatQRCode:opencv:2.4.0")
     runtimeOnly("com.github.jenly1314.WeChatQRCode:opencv-armv7a:2.4.0")
     runtimeOnly("com.github.jenly1314.WeChatQRCode:opencv-armv64:2.4.0")
-    implementation("com.dynamsoft:barcodereaderbundle:11.6.5000") {
+    "fullImplementation"("com.dynamsoft:barcodereaderbundle:11.6.5000") {
         exclude(group = "androidx.camera")
     }
 }

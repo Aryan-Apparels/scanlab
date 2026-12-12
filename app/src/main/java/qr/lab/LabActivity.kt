@@ -31,13 +31,6 @@ import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
 class LabActivity : AppCompatActivity() {
-    private enum class Mode(val label: Int, val single: Boolean = false) {
-        ML_KIT(R.string.lab_mlkit), ZXING(R.string.lab_zxing), ZBAR(R.string.lab_zbar),
-        WECHAT(R.string.lab_wechat), WECHAT_PLAIN(R.string.lab_wechat_plain),
-        QREADER(R.string.lab_qreader), ADNET(R.string.lab_adnet, single = true),
-        DYNAMSOFT(R.string.lab_dynamsoft), DYNAMSOFT_RATE(R.string.lab_dynamsoft_rate),
-        DYNAMSOFT_DENSE(R.string.lab_dynamsoft_dense),
-    }
 
     private enum class Resolution(val label: Int, val size: Size) {
         CURRENT(R.string.lab_current, Size(640, 480)),
@@ -45,7 +38,7 @@ class LabActivity : AppCompatActivity() {
         FULL_HD(R.string.lab_1080p, Size(1920, 1080)),
     }
 
-    private class Attempt(val mode: Mode, val replay: Uri?) {
+    private class Attempt(val mode: DecoderMode, val replay: Uri?) {
         val armed = AtomicBoolean()
         var reportedMiss = false // Worker only.
     }
@@ -66,11 +59,11 @@ class LabActivity : AppCompatActivity() {
     private var cameraSize: Size? = null
     @Volatile private var closed = false
     @Volatile private var streamEpoch = 0
-    @Volatile private var attempt = Attempt(Mode.ML_KIT, null)
+    @Volatile private var attempt = Attempt(decoderModes.first(), null)
 
     // Owned and used exclusively by worker. Only one engine stays resident.
     private var engine: LabDecoder? = null
-    private var engineMode: Mode? = null
+    private var engineMode: DecoderMode? = null
     private val lumaBuffer = LumaBuffer()
 
     private val permission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -98,8 +91,8 @@ class LabActivity : AppCompatActivity() {
         val resolutionButton = findViewById<MaterialButton>(R.id.resolution)
         engineButton.setOnClickListener {
             MaterialAlertDialogBuilder(this).setTitle(R.string.lab_decoder)
-                .setSingleChoiceItems(Mode.entries.map { getString(it.label) }.toTypedArray(), attempt.mode.ordinal) { dialog, index ->
-                    val selected = Mode.entries[index]
+                .setSingleChoiceItems(decoderModes.map { getString(it.label) }.toTypedArray(), decoderModes.indexOf(attempt.mode)) { dialog, index ->
+                    val selected = decoderModes[index]
                     engineButton.setText(selected.label)
                     dialog.dismiss()
                     startAttempt(selected, attempt.replay)
@@ -135,11 +128,11 @@ class LabActivity : AppCompatActivity() {
             torchOn = !torchOn
             camera?.cameraControl?.enableTorch(torchOn)
         }
-        startAttempt(Mode.ML_KIT, null)
+        startAttempt(decoderModes.first(), null)
         ensureCamera()
     }
 
-    private fun startAttempt(mode: Mode, replay: Uri?, armSingle: Boolean = false) {
+    private fun startAttempt(mode: DecoderMode, replay: Uri?, armSingle: Boolean = false) {
         val next = Attempt(mode, replay)
         attempt = next
         payload.text = ""
@@ -201,22 +194,10 @@ class LabActivity : AppCompatActivity() {
             ?: error(getString(R.string.lab_image_unreadable))
     }
 
-    private fun getEngine(mode: Mode): LabDecoder {
+    private fun getEngine(mode: DecoderMode): LabDecoder {
         engine?.takeIf { engineMode == mode }?.let { return it }
         releaseEngine()
-        val context = applicationContext
-        val result = when (mode) {
-            Mode.ML_KIT -> MlKitDecoder()
-            Mode.ZXING -> ZxingDecoder()
-            Mode.ZBAR -> ZbarDecoder()
-            Mode.WECHAT -> WeChatDecoder(context, true)
-            Mode.WECHAT_PLAIN -> WeChatDecoder(context, false)
-            Mode.QREADER -> QReaderDecoder(context)
-            Mode.ADNET -> AdNetDecoder(context)
-            Mode.DYNAMSOFT -> DynamsoftDecoder(context, "default")
-            Mode.DYNAMSOFT_RATE -> DynamsoftDecoder(context, "read_rate")
-            Mode.DYNAMSOFT_DENSE -> DynamsoftDecoder(context, "dense")
-        }
+        val result = mode.create(applicationContext)
         engine = result
         engineMode = mode
         return result

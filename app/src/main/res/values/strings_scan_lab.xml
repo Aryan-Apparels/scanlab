@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">PIS QR Lab</string>
     <string name="lab_resolution">Camera analysis resolution</string>
     <string name="lab_decoder">Decoder</string>
     <string name="lab_current">Current app (640 × 480 target)</string>
@@ -10,11 +9,6 @@
     <string name="lab_zbar">ZBar</string>
     <string name="lab_wechat">WeChatQRCode + super-resolution</string>
     <string name="lab_wechat_plain">WeChatQRCode without super-resolution</string>
-    <string name="lab_qreader">QReader (QRDet + ZBar)</string>
-    <string name="lab_adnet">ADNet + ZBar (single frame)</string>
-    <string name="lab_dynamsoft">Dynamsoft (default)</string>
-    <string name="lab_dynamsoft_rate">Dynamsoft (read rate first)</string>
-    <string name="lab_dynamsoft_dense">Dynamsoft (dense QR)</string>
     <string name="lab_torch">Toggle camera torch</string>
     <string name="lab_stream_pending">Waiting for camera frames</string>
     <string name="lab_stream">Actual camera frame: %1$d × %2$d</string>
